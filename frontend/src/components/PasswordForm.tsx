@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { generatePassword} from "../api/passwordApi";
-import type { PasswordResponse } from "../api/passwordApi";
+// import type { PasswordResponse } from "../api/passwordApi";
 
 interface PasswordFormProps {
   setPassword: (password: string) => void;
@@ -12,7 +12,8 @@ export default function PasswordForm({ setPassword }: PasswordFormProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const data: PasswordResponse = await generatePassword(length, mode);
+    const data = await generatePassword(length, mode);
+    console.log("API Response:", data);  // 👈 log full response
     setPassword(data.password);
   };
 

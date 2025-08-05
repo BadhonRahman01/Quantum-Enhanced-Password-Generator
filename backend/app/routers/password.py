@@ -6,7 +6,7 @@ router = APIRouter(prefix="/password", tags=["Password Generator"])
 @router.get("/generate")
 def generate_password(
     length: int = Query(16, ge=8, le=32),
-    mode: str = Query("quantum", regex="^(quantum|classic)$"),
+    mode: str = Query("quantum", regex="^(quantum|classical)$"),
 ):
     if mode == "quantum":
         password = quantum_rng.generate_password(length)

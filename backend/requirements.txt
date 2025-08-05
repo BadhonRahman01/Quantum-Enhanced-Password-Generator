@@ -2,3 +2,4 @@ fastapi
 uvicorn
 qiskit
 python-multipart
+fastapi-cors
